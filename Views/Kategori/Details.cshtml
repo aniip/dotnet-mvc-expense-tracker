@@ -1,0 +1,18 @@
+﻿@model dotnet_mvc_expense_tracker.Models.Kategori
+
+@{
+    ViewData["Title"] = "Detail Kategori";
+}
+
+<h2>Detail Kategori</h2>
+
+<div class="card">
+    <div class="card-body">
+        <p><strong>Tipe:</strong> @Model.Tipe</p>
+        <p><strong>Nama:</strong> @Model.Nama</p>
+        <p><strong>Deskripsi:</strong> @Model.Deskripsi</p>
+        <p><strong>Status:</strong> @Model.Status</p>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Kembali</a>

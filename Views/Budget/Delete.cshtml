@@ -1,0 +1,23 @@
+﻿@model dotnet_mvc_expense_tracker.Models.Budget
+
+@{
+    ViewData["Title"] = "Hapus Budget";
+}
+
+<h2>Hapus Budget</h2>
+
+<div class="alert alert-danger">
+    Apakah kamu yakin mau menghapus budget ini?
+</div>
+
+<div>
+    <p><strong>Kategori:</strong> @Model.Kategori</p>
+    <p><strong>Nama:</strong> @Model.Nama</p>
+    <p><strong>Total Budget:</strong> @Model.TotalBudget</p>
+</div>
+
+<form asp-action="Delete" method="post">
+    <input type="hidden" asp-for="Id" />
+    <button type="submit" class="btn btn-danger">Hapus</button>
+    <a asp-action="Index" class="btn btn-secondary">Batal</a>
+</form>

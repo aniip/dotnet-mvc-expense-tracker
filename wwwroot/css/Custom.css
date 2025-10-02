@@ -1,0 +1,70 @@
+﻿/* ==========================
+   GLOBAL STYLING
+========================== */
+body {
+    background-color: #f4f6f9;
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+}
+
+html, body {
+    height: 100%;
+    overflow-x: hidden;
+}
+
+/* ==========================
+   CONTENT WRAPPER FIX
+========================== */
+.content-wrapper {
+    min-height: calc(100vh - 57px); /* biar pas sama navbar/footer */
+    transition: margin-left 0.3s ease-in-out;
+    padding: 1rem; /* jarak tipis aja, biar ga terlalu nempel */
+}
+
+/* Kalau sidebar collapse */
+.sidebar-mini.sidebar-collapse .content-wrapper {
+    margin-left: 80px !important;
+}
+
+/* Responsive (hp/tablet) */
+@media (max-width: 991px) {
+    .content-wrapper {
+        margin-left: 0 !important;
+        padding: 0.5rem; /* biar lebih rapat di layar kecil */
+    }
+}
+
+/* ==========================
+   NAVBAR FIX
+========================== */
+.main-header.navbar {
+    height: 57px;
+    display: flex;
+    align-items: center;
+    padding: 0 1rem;
+}
+
+.navbar-nav.ms-auto {
+    margin-left: auto;
+    display: flex;
+    align-items: center;
+    gap: 0;
+}
+
+    /* Avatar User Menu */
+    .navbar-nav.ms-auto .nav-item.dropdown img {
+        width: 32px;
+        height: 32px;
+        border-radius: 50%;
+        object-fit: cover;
+    }
+
+/* ==========================
+   BADGE FIX
+========================== */
+.navbar-nav .badge {
+    position: absolute;
+    top: 4px;
+    right: 6px;
+    font-size: 0.65rem;
+    padding: 0.2em 0.4em;
+}

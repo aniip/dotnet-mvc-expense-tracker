@@ -1,0 +1,21 @@
+﻿@model dotnet_mvc_expense_tracker.Models.Budget
+
+@{
+    ViewData["Title"] = "Detail Budget";
+}
+
+<h2>Detail Budget</h2>
+
+<div class="card">
+    <div class="card-body">
+        <p><strong>Kategori:</strong> @Model.Kategori</p>
+        <p><strong>Nama:</strong> @Model.Nama</p>
+        <p><strong>Deskripsi:</strong> @Model.Deskripsi</p>
+        <p><strong>Total Budget:</strong> @Model.TotalBudget</p>
+        <p><strong>Periode:</strong> @Model.StartDate.ToShortDateString() - @Model.EndDate.ToShortDateString()</p>
+        <p><strong>Is Repeat:</strong> @(Model.IsRepeat ? "Ya" : "Tidak")</p>
+        <p><strong>Status:</strong> @Model.Status</p>
+    </div>
+</div>
+
+<a asp-action="Index" class="btn btn-secondary mt-3">Kembali</a>

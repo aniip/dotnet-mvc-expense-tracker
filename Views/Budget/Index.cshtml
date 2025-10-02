@@ -1,0 +1,47 @@
+﻿@model IEnumerable<dotnet_mvc_expense_tracker.Models.Budget>
+
+@{
+    ViewData["Title"] = "Master Data Budget";
+}
+
+<h2>Master Data Budget</h2>
+<a asp-action="Create" class="btn btn-primary mb-3"><i class="fas fa-plus"></i>Tambah Budget</a>
+
+<table id="budgetTable" class="table table-bordered table-striped">
+    <thead>
+        <tr>
+            <th>Kategori</th>
+            <th>Nama</th>
+            <th>Total Budget</th>
+            <th>Periode</th>
+            <th>Status</th>
+            <th>Aksi</th>
+        </tr>
+    </thead>
+    <tbody>
+        @foreach (var item in Model)
+        {
+            <tr>
+                <td>@item.Kategori</td>
+                <td>@item.Nama</td>
+                <td>@item.TotalBudget</td>
+                <td>@item.StartDate.ToShortDateString() - @item.EndDate.ToShortDateString()</td>
+                <td>@item.Status</td>
+                <td>
+                    <a asp-action="Details" asp-route-id="@item.Id" class="btn btn-info btn-sm"> <i class="fas fa-eye"></i></a>
+                    <a asp-action="Edit" asp-route-id="@item.Id" class="btn btn-warning btn-sm"><i class="fas fa-edit"></i></a>
+                    <a asp-action="Delete" asp-route-id="@item.Id" class="btn btn-danger btn-sm"> <i class="fas fa-trash"></i></a>
+                </td>
+            </tr>
+        }
+    </tbody>
+</table>
+
+@section Scripts {
+    <script src="https://cdn.datatables.net/1.13.1/js/jquery.dataTables.min.js"></script>
+    <script>
+        $(document).ready(function () {
+            $('#budgetTable').DataTable();
+        });
+    </script>
+}
